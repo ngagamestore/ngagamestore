@@ -892,11 +892,11 @@ if(!o.exists()||!m.exists()||o.data().status!=="waiting"||m.data().status!=="wai
 var od=o.data(),md=m.data();
 tx.set(mref,{ranked:true,a:{uid:u.uid,name:md.name,score:md.score||0},b:{uid:od.uid,name:od.name,score:od.score||0},qs:pickQ(od.seen),res:{},done:{},t:serverTimestamp()});
 tx.update(oref,{status:"matched",matchId:mref.id});tx.update(qref,{status:"matched",matchId:mref.id});return true})})})}).catch(function(){})}
-/* --- бот: 1 минутад хүн олдохгүй бол (🤖 тэмдэгтэй) --- */
-var botT=null,BOT_WAIT=60000,botBusy=false;
+/* --- бот: 20 секундэд хүн олдохгүй бол (🤖 тэмдэгтэй) --- */
+var botT=null,BOT_WAIT=20000,botBusy=false;
 var BOT_NAMES=["uhsnee harsi","anuka","bek","migana","synexxxx","ebolzgon","uugnaaa","zlHHHH","erhsn","mundg cd","duuk","axe"];
-/* ботын зөв хариулт: 15–20 */
-function botScore(){return 15+Math.floor(Math.random()*6)}
+/* ботын зөв хариулт: 19–27 */
+function botScore(){return 19+Math.floor(Math.random()*9)}
 function mkBot(){var u=window.__user,uref=doc(db,"users",u.uid),mref=doc(collection(db,"matches"));
 return runTransaction(db,function(tx){return tx.get(uref).then(function(us){
 var d=us.exists()?us.data():{},sc=d.score||0;
