@@ -162,7 +162,7 @@ body.gate #balb,body.lg #balb,body.wt #balb{display:none!important}
 <div id="pgm" style="margin-top:10px;font-size:.9rem"></div>
 <p style="margin:12px 0 0;font-size:.85rem">Lobby тоглолт оноонд нөлөөлөхгүй, өдрийн тулааны эрхээс хасагдахгүй.</p></div>
 <div class="pg" id="pgg" style="display:none"></div>
-<div class="pg" id="pgadm" style="display:none"><h3>👑 VIP эрх олгох (админ)</h3><p>VIP хэрэглэгч хязгааргүй тоглож, Leaderboard дээр харагдана. Бусад нь өдөрт 5 тулаан.</p><input id="pgaq" placeholder="Нэр эсвэл имэйлээр хайх"><div id="pgal"></div></div></div>
+<div class="pg" id="pgadm" style="display:none"><h3>👑 VIP эрх удирдах (админ)</h3><p>VIP хэрэглэгч хязгааргүй тоглож, Leaderboard дээр харагдана. Бусад нь өдөрт 5 тулаан.</p><input id="pgaq" placeholder="Нэр эсвэл имэйлээр хайх"><div id="pgal"></div></div></div>
 <div class="sec" id="s-tariff"><h2>💰 Тариф</h2>
 <h3 style="margin:0 0 10px">🤝 Mid man тариф</h3>
 <div class="g" id="tf-mm" style="margin-bottom:18px"></div>
@@ -219,7 +219,7 @@ body.gate #balb,body.lg #balb,body.wt #balb{display:none!important}
 <div class="f" style="margin-bottom:12px"><h3 style="margin-top:0">👤 Бүртгүүлэх, нэвтрэх</h3><ol class="ol">
 <li>Цэснээс «Нэвтрэх / Бүртгүүлэх»-ийг дараад утасны дугаар, нэр (nickname), нууц үгээ оруулж бүртгүүлнэ. Имэйлээр нэвтрэх боломжтой.</li>
 <li>Нууц үгээ мартсан бол нэвтрэх цонхны «Нууц үгээ мартсан» холбоосыг дарна. Асуудал гарвал доорх имэйлээр холбогдоорой.</li>
-<li>Нэвтэрсний дараа цэсийн нэр дээр дарж профайлаа нээнэ. Профайл дээр оноо, хожсон/тэнцсэн/хожигдсон тоо, өнөөдрийн тулаан, VIP эрх харагдана. Мөн нэрээ өөрчлөх, худалдан авалтын түүхээ харах боломжтой.</li>
+<li>Нэвтэрсний дараа цэсийн нэр дээр дарж профайлаа нээнэ. Профайл дээр оноо, хожсон/тэнцсэн/хожигдсон тоо, өнөөдрийн тулаан, VIP эрх харагдана. Нэрний хажууд байгаа «Edit»-ээр нэрээ өөрчилнө. Мөн ID-гаа болон худалдан авалтын түүхээ харна.</li>
 <li>Тоглох, Point Market, Leaderboard, mid man-д үнэлгээ өгөх зэрэгт нэвтэрсэн байх шаардлагатай.</li>
 </ol></div>
 <div class="f" style="margin-bottom:12px"><h3 style="margin-top:0">💎 Diamond цэнэглэх</h3><ol class="ol">
@@ -243,7 +243,7 @@ body.gate #balb,body.lg #balb,body.wt #balb{display:none!important}
 <li>Leaderboard дээр зөвхөн VIP эрхтэй тоглогчид харагдана.</li>
 </ol></div>
 <div class="f" style="margin-bottom:12px"><h3 style="margin-top:0">🛒 Point Market</h3><ol class="ol">
-<li>«Тоглох» хэсгээс эсвэл профайлаасаа «Point Market»-ийг нээнэ. Дээд талд таны оноо харагдана.</li>
+<li>«Тоглох» хэсгээс «Point Market»-ийг нээнэ. Дээд талд таны оноо харагдана.</li>
 <li>Тулаанд хожиж цуглуулсан оноогоороо бараа авна. Оноо хүрэхгүй бол «... оноо дутуу» гэж харагдана.</li>
 <li>«Худалдан авах» дарж барааг хүлээн авах мэдээллээ (Game ID, Zone ID эсвэл утас) оруулна. Оноо тэр даруй хасагдана.</li>
 <li>Худалдан авсан барааны түүхийг профайлын «Худалдан авалтын түүх»-ээс харна.</li>
@@ -388,7 +388,7 @@ bx.appendChild(cp);bx.appendChild(cn);document.body.appendChild(o)}
 function drawTariff(){var A=document.getElementById("tf-mm"),B=document.getElementById("tf-vip");if(!A||!B)return;A.textContent="";B.textContent="";
 TF.forEach(function(t,i){var vip=t[1]==="vip",ad=!!window.__admin,d=document.createElement("div");d.className="a";d.style.textAlign="center";
 d.appendChild(tfEl("h3",(vip?"👑 ":"")+t[2]));var p=tfEl("div",fmt(t[3]),"font-size:1.4rem");p.className="p";d.appendChild(p);
-if(ad||vip){d.style.cursor="pointer";d.setAttribute("role","button");d.tabIndex=0;d.appendChild(tfEl("div",ad?"✏️ Үнэ өөрчлөх":"Дарж төлөх","margin-top:6px;font-size:.8rem;color:var(--mu)"));
+if(ad||vip){d.style.cursor="pointer";d.setAttribute("role","button");d.tabIndex=0;d.appendChild(tfEl("div",ad?"✏️ Үнэ өөрчлөх":(vip?"Үлдэгдлээр авах":"Дарж төлөх"),"margin-top:6px;font-size:.8rem;color:var(--mu)"));
 var act=function(){if(ad)editTariff(i);else payTariff(i)};d.onclick=act;d.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}}}
 (vip?B:A).appendChild(d)})}
 window.__setTariffs=function(m){TF.forEach(function(t,i){var v=m&&m[t[0]];t[3]=(typeof v==="number"&&v>0)?v:TF0[i]});drawTariff()};
@@ -651,9 +651,13 @@ function drawPr(){var g=$("prf");if(!g)return;g.textContent="";var u=window.__us
 function card(t,rows){var d=el("div","","f");d.style.marginBottom="12px";var h=el("h3",t);h.style.marginTop="0";d.appendChild(h);rows.forEach(function(r){var p=el("div");p.style.cssText="display:flex;justify-content:space-between;gap:12px;padding:6px 0";var k=el("span",r[0]);k.style.color="var(--mu)";var v=el("b",String(r[1]));v.style.cssText="text-align:right;overflow-wrap:anywhere";p.appendChild(k);p.appendChild(v);d.appendChild(p)});g.appendChild(d)}
 card(u.displayName||"Тоглогч",[["Утас / имэйл",u.phoneNumber||realEm(u)||(u.email||"").split("@")[0]||"—"]]);
 card("Тоглолт",[["🏆 Оноо",myData.score||0],["🥇 Хожсон",myData.w||0],["🥈 Тэнцсэн",myData.dr||0],["💔 Хожигдсон",myData.l||0],["🎯 Өнөөдрийн тулаан",isVip(myData)?used()+" (хязгааргүй)":used()+" / "+lim()],["👑 Эрх",vipText(myData)]]);
-var vc=el("div","","f");vc.style.marginBottom="12px";vc.appendChild(el("h3","ID: "+(wal?wal.id:"үүсэж байна...")));vc.appendChild(el("p",isVer()?"✅ Дугаар баталгаажсан":"⏳ Баталгаажаагүй: diamond авах, тоглох, данс цэнэглэх боломжгүй"));
-if(!isVer()){var vb=el("button","📱 Дугаар баталгаажуулах","b");vb.style.width="100%";vb.onclick=verifyModal;vc.appendChild(vb)}g.appendChild(vc);
-[["✏️ Нэр өөрчлөх",renameMe],["🛒 Point Market",function(){show("market")}],["📜 Худалдан авалтын түүх",function(){show("history")}],["🚪 Гарах",function(){signOut(au).then(function(){show("diamond")})}]].forEach(function(x){var b=el("button",x[0],"b");b.style.cssText="width:100%;margin-bottom:10px";b.onclick=x[1];g.appendChild(b)})}
+var head=g.firstChild,h=head.firstChild,ok=isVer();h.textContent="";h.style.cssText="margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap";
+var nm=el("span",u.displayName||"Тоглогч");nm.style.overflowWrap="anywhere";h.appendChild(nm);
+var mark=el("span",ok?"✓":"✕");mark.title=ok?"Баталгаажсан":"Баталгаажаагүй";mark.setAttribute("role","img");mark.setAttribute("aria-label",mark.title);mark.style.cssText="flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff;background:"+(ok?"#2b8a3e":"#c92a2a");h.appendChild(mark);
+var ed=el("button","✏️ Edit");ed.type="button";ed.style.cssText="margin-left:auto;background:none;border:1px solid var(--bd);border-radius:10px;color:var(--tx);font:inherit;font-size:.85rem;padding:6px 12px;cursor:pointer";ed.onclick=renameMe;h.appendChild(ed);
+var idl=el("div","ID: "+(wal?wal.id:"үүсэж байна..."));idl.style.cssText="color:var(--mu);font-weight:700;margin:2px 0 6px";head.insertBefore(idl,h.nextSibling);
+if(!ok){var vb=el("button","📱 Дугаар баталгаажуулах","b");vb.style.cssText="width:100%;margin-top:8px";vb.onclick=verifyModal;head.appendChild(vb)}
+[["📜 Худалдан авалтын түүх",function(){show("history")}],["🚪 Гарах",function(){signOut(au).then(function(){show("diamond")})}]].forEach(function(x){var b=el("button",x[0],"b");b.style.cssText="width:100%;margin-bottom:10px";b.onclick=x[1];g.appendChild(b)})}
 /* ===== Давхцахгүй нэр: names/{нэр} ===== */
 function nKey(n){return "n_"+String(n||"").normalize("NFKC").toLowerCase().replace(/[\s\/]+/g,"").slice(0,30)}
 function claimName(uid,name,old){var ref=doc(db,"names",nKey(name)),oref=old&&nKey(old)!==nKey(name)?doc(db,"names",nKey(old)):null;
@@ -1092,6 +1096,7 @@ if(w){d.appendChild(el("p",(w.ver?"✅ Баталгаажсан":"⏳ Батал
 var v=el("button",w.ver?"Баталгаажуулалт цуцлах":"✅ Verify хийх","b");v.style.cssText="margin:6px 8px 0 0;background:"+(w.ver?"#d6336c":"#2b8a3e");
 v.onclick=function(){if(confirm("ID "+w.id+" — "+v.textContent+"?"))updateDoc(doc(db,"wallets",x.id),{ver:!w.ver}).catch(function(){alert("Хадгалж чадсангүй")})};d.appendChild(v);
 if(w.ver){var t=el("button","💰 Данс цэнэглэх","b");t.style.marginTop="6px";t.onclick=function(){adminTop(x,w)};d.appendChild(t)}}
+if(isVip(x)){d.appendChild(el("p","👑 "+vipText(x)));var cv=el("button","VIP цуцлах","b");cv.style.cssText="margin:6px 0 0;background:#d6336c";cv.onclick=function(){if(confirm((x.name||x.phone||"")+": VIP эрхийг цуцлах уу?")){cv.disabled=true;setVip(x,0)}};d.appendChild(cv)}
 g.appendChild(d)})}
 function adminTop(x,w){var m=box("💰 ID "+w.id+" · "+(x.name||""));
 m.bx.appendChild(el("p","Нэмэх дүнгээ бичнэ (₮). Буруу нэмсэн бол хасах тэмдэгтэй бичнэ."));
